@@ -1,2 +1,15 @@
-# NeuroOS
-An experimental OS project exploring and comparing heterogeneous computing architectures: CPU + GPU vs CPU + GPU + NPU, focusing on performance, workload distribution, and the practical benefits of dedicated AI acceleration.
+<div align="center">
+
+# 🧠 NeuroOS
+
+### Rethinking AI Computing. Beyond CPU & GPU.
+
+**CPU + GPU vs CPU + GPU + NPU**
+
+An experimental operating-system-inspired platform exploring heterogeneous computing architectures and the practical impact of dedicated Neural Processing Units (NPUs).
+
+<br>
+
+**🌐 Live Website:** [Coming Soon](#)
+
+</div>
