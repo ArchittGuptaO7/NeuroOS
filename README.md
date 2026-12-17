@@ -1,246 +1,190 @@
-<div align="center">
+# NeuroOS — Heterogeneous Computing Simulator
 
-# 🧠 NeuroOS
+NeuroOS is a deterministic, simulation-based educational project designed to investigate heterogeneous computing architectures involving CPUs, GPUs, and NPUs.
 
-### HETEROGENEOUS COMPUTING SIMULATOR
+### Research Question
 
-**CPU + GPU vs CPU + GPU + NPU**
+Under what workload and system conditions does adding an NPU to a CPU + GPU architecture improve estimated performance or energy efficiency, and when does offloading overhead outweigh the benefit?
 
-Exploring the impact of Neural Processing Units on computational performance, workload scheduling, and energy efficiency through deterministic simulation.
-
-<br>
-
-[🌐 Live Website](YOUR_WEBSITE_LINK)
-
+The project uses simulation rather than physical hardware benchmarking to explore workload distribution, computational performance, and accelerator offloading overhead.
 
 ---
 
-## 🌌 Overview
+## 1. Project Setup
 
-**Does adding an NPU to a CPU + GPU architecture actually improve performance and energy efficiency?**
+### Prerequisites
 
-NeuroOS investigates this question through a deterministic, simulation-based environment that compares heterogeneous computing architectures under identical workloads, platform profiles, and scheduling policies.
+Before running NeuroOS, install:
 
-Instead of relying on theoretical TOPS ratings alone, the simulator considers execution time, workload compatibility, data transfer overhead, processor utilization, queueing, and estimated energy consumption.
+- [Node.js](https://nodejs.org/) (LTS version recommended).
+- npm (included with Node.js).
+- A modern web browser (Chrome, Edge, or Firefox).
 
-NeuroOS is an educational research simulator. It does not control physical hardware or generate real-device benchmarks.
+### Step 1: Download the Project
 
-## ⚡ Architectures Under Comparison
+1. Download the NeuroOS ZIP file from this repository.
+2. Locate the downloaded ZIP file.
+3. Right-click and select **Extract All**.
+4. Extract the project into your preferred directory.
 
-### System A — Traditional Architecture
+### Step 2: Open the Project
 
-CPU + GPU
+Open the extracted NeuroOS folder in Visual Studio Code.
 
-```text
-       ┌──────────────┐
-       │     CPU      │
-       └──────┬───────┘
-              │
-       ┌──────▼───────┐
-       │     GPU      │
-       └──────────────┘
-```
+Make sure you are inside the main project directory containing `package.json`.
 
-### System B — NPU-Enabled Architecture
-
-CPU + GPU + NPU
+Your project structure should resemble:
 
 ```text
-       ┌──────────────┐
-       │     CPU      │
-       └──────┬───────┘
-              │
-       ┌──────▼───────┐
-       │     GPU      │
-       └──────┬───────┘
-              │
-       ┌──────▼───────┐
-       │     NPU      │
-       └──────────────┘
+NeuroOS/
+│
+├── public/
+├── src/
+├── index.html
+├── package.json
+├── package-lock.json
+├── tsconfig.json
+├── vite.config.ts
+└── README.md
 ```
 
-Both configurations execute the same workload using the same selected scheduling policy.
+*The exact folder structure may vary depending on the project version.*
 
-## 🎯 Research Objectives
+---
 
-- Compare CPU + GPU and CPU + GPU + NPU configurations.
-- Investigate the impact of NPU availability on AI workloads.
-- Evaluate workload compatibility and processor selection.
-- Measure the impact of offloading and dispatch overhead.
-- Estimate system-level energy consumption.
-- Identify scenarios where NPU integration improves performance and where its overhead outweighs the benefits.
+## 2. Install Dependencies
 
-## 🧩 Scheduling Policies
+Open the VS Code terminal:
 
-NeuroOS implements three scheduling strategies:
+**Terminal → New Terminal**
 
-| Policy | Description |
-|---|---|
-| Traditional | Uses CPU and GPU only, even when an NPU is available. |
-| Rule-Based | Uses workload-category rules to route compatible AI tasks to the NPU. |
-| Intelligent | Scores compatible processors using execution time, energy, queue wait, and offloading overhead. |
-
-The traditional policy provides an architecture-neutral baseline.
-
-## 🔬 Simulation Model
-
-### 1. Execution Time
-
-The estimated execution time is calculated using:
-
-`T_total = T_transfer + T_setup + T_compute + T_sync`
-
-Components include:
-
-- Data transfer time
-- Dispatch and setup overhead
-- Processor computation time
-- Completion and synchronization overhead
-
-### 2. Energy Consumption
-
-The system-level energy estimate is:
-
-`E_system = E_idle_baseline + E_incremental_compute + E_transfer`
-
-The model considers:
-- Processor idle power
-- Active compute power
-- Execution duration
-- Data transfer energy
-
-System B includes the modeled idle-power contribution of the NPU, even when it is not assigned tasks.
-
-### 3. Performance Improvement
-
-`Improvement (%) = ((System A Time - System B Time) / System A Time) × 100`
-
-Positive values indicate improved modeled performance in System B. Negative values indicate regression.
-
-Energy reduction is calculated using the same approach.
-
-## 📊 Evaluation Metrics
-
-NeuroOS evaluates the following parameters:
-
-| Metric | Purpose |
-|---|---|
-| Total Makespan | Overall workload completion time |
-| Average Latency | Average task execution latency |
-| Waiting Time | Time spent waiting in processor queues |
-| Turnaround Time | Total time from submission to completion |
-| Processor Utilization | CPU/GPU/NPU compute utilization |
-| System Energy | Estimated total energy consumption |
-| Throughput | Tasks completed per unit of time |
-| Offloading Overhead | Total modeled task offloading overhead |
-
-## 🖥️ Technology Stack
-
-- TypeScript
-- Vite
-- Tailwind CSS
-- JavaScript
-- HTML5
-- CSS3
-
-## 📈 Hardware Modeling & Research
-
-Hardware profiles represent reference scenarios rather than exact replicas of commercial devices.
-
-Selected platform capabilities draw on manufacturer material from Intel, Qualcomm, NVIDIA, and AMD.
-
-However, several parameters are modeled assumptions, including:
-
-- Workload-specific efficiency factors
-- Dispatch latency
-- Interconnect latency
-- Idle and active power
-- Processor compute-rate assumptions
-
-**Important:** TOPS values across different vendors, precision formats, and accelerator architectures are not directly comparable.
-
-All simulator results are estimates, not measured hardware benchmarks.
-
-## 🛠️ Installation & Setup
-
-Clone the repository:
-
-```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
-```
-
-Navigate to the project:
-
-```bash
-cd NeuroOS
-```
-
-Install dependencies:
+Execute:
 
 ```bash
 npm install
 ```
 
-Start the development server:
+This installs the dependencies required to run NeuroOS.
+
+**Windows PowerShell users:** If you encounter an execution policy error, use:
+
+```powershell
+npm.cmd install
+```
+
+---
+
+## 3. Run NeuroOS Locally
+
+After installing dependencies, execute:
 
 ```bash
 npm run dev
 ```
 
-For production:
+If you are using Windows PowerShell:
 
-```bash
-npm run build
-npm run preview
+```powershell
+npm.cmd run dev
 ```
 
-## 🗺️ Project Roadmap
+Vite will start the local development server.
 
-- [x] Project initialization
-- [x] CPU + GPU architecture modeling
-- [x] CPU + GPU + NPU architecture modeling
-- [x] Multiple scheduling policies
-- [x] Execution-time estimation
-- [x] Energy estimation
-- [x] Performance comparison metrics
-- [ ] Extended workload evaluation
-- [ ] Model validation and sensitivity analysis
-- [ ] Further simulation improvements
+Open the URL displayed in your terminal. The default address is:
 
-## ⚠️ Known Limitations
+```text
+http://localhost:5173
+```
 
-- No physical CPU, GPU, or NPU hardware is benchmarked.
-- No instruction-level or detailed cache hierarchy simulation.
-- Memory contention and thermal behaviour are not modeled.
-- Queueing uses a simplified single-execution-lane-per-unit model.
-- Dynamic power-state transitions are not simulated.
-- Hardware profiles combine public platform context with modeled parameters.
-- Real vendor runtime compatibility is not guaranteed.
+NeuroOS should now be accessible through your browser.
 
-Results should be interpreted within the assumptions and limitations of the simulation model.
-
-## 📚 Research References
-
-The application includes an in-app research registry linking to manufacturer platform documentation and relevant academic context.
-
-Individual sources should be reviewed before being used as evidence in research publications.
-
-## 👨‍💻 Author
-
-**Architt Gupta**
-
-B.Tech — Computer Science & Engineering (AI/ML)
-
-Interests: Artificial Intelligence, Computer Architecture, Heterogeneous Computing, and AI Hardware Acceleration.
+**Note:** Keep the terminal running while using the application. Closing it stops the development server.
 
 ---
 
-<div align="center">
+## 4. Production Build
 
-### 🧠 NeuroOS
+To generate an optimized production version, execute:
 
-**More Processing Units ≠ Automatically Better Performance.**
+```bash
+npm run build
+```
 
-*Simulate. Compare. Analyze. Understand.*
+For Windows PowerShell:
 
-</div>
+```powershell
+npm.cmd run build
+```
+
+The production files will be generated inside:
+
+```text
+dist/
+```
+
+These files can be deployed using platforms such as Vercel, Netlify, or GitHub Pages.
+
+---
+
+## 5. Run the Production Build Locally
+
+To preview the production build, execute:
+
+```bash
+npm run preview
+```
+
+For Windows PowerShell:
+
+```powershell
+npm.cmd run preview
+```
+
+Open the local URL displayed in the terminal.
+
+---
+
+## 6. Troubleshooting
+
+| Problem | Solution |
+|---|---|
+| `npm is not recognized` | Install Node.js and restart VS Code. |
+| PowerShell execution policy error | Use `npm.cmd` instead of `npm`. |
+| Missing dependencies | Execute `npm install` again. |
+| `package.json` not found | Navigate to the correct project directory. |
+| Port 5173 already in use | Vite will generally select another available port. |
+| Build failure | Run `npm run build` and inspect the reported errors. |
+
+---
+
+## 7. Technology Stack
+
+- React
+- TypeScript
+- Vite
+- Tailwind CSS
+- Recharts
+- Framer Motion
+- Lucide React
+
+---
+
+## 8. Project Purpose
+
+NeuroOS explores the role of heterogeneous computing in modern AI workloads.
+
+Rather than assuming that dedicated AI hardware always improves performance, the simulator investigates the conditions under which specialized acceleration provides meaningful benefits.
+
+The project is intended for educational exploration, architectural comparison, and simulation-based research.
+
+---
+
+## 9. Important Notes
+
+- NeuroOS is a simulation-based project.
+- Results represent simulated estimates, not measurements from physical CPU, GPU, or NPU hardware.
+- Actual performance depends on hardware architecture, memory bandwidth, workload characteristics, software optimization, and scheduling overhead.
+
+---
+
+**NeuroOS — Exploring the Future of Heterogeneous Computing.**
