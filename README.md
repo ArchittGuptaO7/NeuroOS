@@ -12,13 +12,6 @@ Exploring the impact of Neural Processing Units on computational performance, wo
 
 [🌐 Live Website](YOUR_WEBSITE_LINK)
 
-<br>
-
-![Status](https://img.shields.io/badge/Status-Active%20Development-00d4ff?style=for-the-badge)
-![Domain](https://img.shields.io/badge/Domain-Computer%20Architecture-8a2be2?style=for-the-badge)
-![Type](https://img.shields.io/badge/Project-Simulation-2563eb?style=for-the-badge)
-
-</div>
 
 ---
 
